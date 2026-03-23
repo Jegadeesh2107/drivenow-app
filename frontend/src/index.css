@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* Primary button */
+  .btn-primary {
+    @apply bg-gradient-to-r from-orange-500 to-orange-600 text-white font-semibold
+           px-6 py-2.5 rounded-xl shadow-lg shadow-orange-200 
+           hover:from-orange-600 hover:to-orange-700 hover:shadow-orange-300
+           active:scale-95 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  /* Secondary / outline button */
+  .btn-secondary {
+    @apply border-2 border-orange-500 text-orange-600 font-semibold
+           px-6 py-2.5 rounded-xl hover:bg-orange-50
+           active:scale-95 transition-all duration-200;
+  }
+  /* Ghost button */
+  .btn-ghost {
+    @apply text-gray-600 font-medium px-4 py-2 rounded-lg
+           hover:bg-gray-100 active:scale-95 transition-all duration-150;
+  }
+  /* Danger button */
+  .btn-danger {
+    @apply bg-gradient-to-r from-red-500 to-red-600 text-white font-semibold
+           px-5 py-2.5 rounded-xl shadow-md hover:from-red-600 hover:to-red-700
+           active:scale-95 transition-all duration-200;
+  }
+  /* Input field */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 bg-white
+           text-gray-800 placeholder-gray-400
+           focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-transparent
+           transition duration-150;
+  }
+  /* Card */
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100 p-6;
+  }
+  /* Stat card */
+  .stat-card {
+    @apply bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md transition-shadow;
+  }
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  /* Status badges */
+  .badge-pending    { @apply badge bg-yellow-100 text-yellow-800; }
+  .badge-accepted   { @apply badge bg-green-100 text-green-800; }
+  .badge-rejected   { @apply badge bg-red-100 text-red-800; }
+  .badge-completed  { @apply badge bg-blue-100 text-blue-800; }
+  .badge-cancelled  { @apply badge bg-gray-100 text-gray-600; }
+  .badge-in-progress{ @apply badge bg-purple-100 text-purple-800; }
+}
+
+/* Sidebar active link */
+.nav-link-active {
+  @apply bg-orange-50 text-orange-600 border-r-4 border-orange-500 font-semibold;
+}
+
+/* Smooth page transitions */
+.page-enter { animation: fadeIn 0.3s ease-out; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Star rating */
+.star-filled { color: #f59e0b; }
+.star-empty  { color: #d1d5db; }
